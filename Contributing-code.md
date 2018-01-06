@@ -31,10 +31,17 @@ or use ccmake or the CMake GUI to change the network.
 
 # Code standard
 
-Set up your editor to use tabs, not spaces. Use spaces for alignment. That way, you can use any tab size you want for you editor, but it will still look correct for other people.
+There aren't many hard rules yet, but please do try to follow the style in the file you're editing. There are some guidelines however:
+
+* Set up your editor to use tabs, not spaces. Use spaces for alignment. That way, you can use any tab size you want for you editor, but it will still look correct for other people.
+* Open braces go on new lines.
+* Spaces before open parenthesis.
+* Use `auto` type inference for local variables if it's clear from the context what the type will be. Use you best judgement, sometimes adding explicit types can increase readability <sup>[1](#auto_readability)</sup>
+
 
 # GitHub
 
 ## Squash commits
 
-
+# References
+<a name="auto_readability">[1]</a> http://www.acodersjourney.com/2016/02/c-11-auto/
