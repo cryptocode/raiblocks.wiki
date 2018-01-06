@@ -8,7 +8,7 @@ To simplify writing cross platform code, we use Boost, including the async IO li
 ## Git submodules
 * cryptopp: Provides the implementation for blake2, AES and other cryptographic schemes.
 * phc-winner-argon2: When encrypting with AES, the password first goes through key derivation, and argon2 is our hash of choice for doing that.
-* lmdb: The database library used for the ledger and wallet is lmdb, with local patches for Windows.
+* lmdb: The database library used for the ledger and wallet is lmdb, with local patches for Windows. This is very fast and portable key/value store.
 * miniupnp: This library is used to do port mapping if the gateway supports it.
 
 ## Enabling the Qt Wallet
