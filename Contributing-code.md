@@ -34,9 +34,9 @@ Make sure the BUILD_TESTING cache variable in cmake is set. You should also swit
 
 You can set these variables with `ccmake`, the CMake GUI, or through the command line (such as -DACTIVE_NETWORK=rai_test_network)
 
-### Run tests before committing
+### Run tests before creating a pull request
 
-Please run the tests before submitting a pull request. Go to the build directory and run the core_test binary.
+Please run the tests before submitting a PR. Go to the build directory and run the core_test binary.
 
 # GitHub and working with the team
 
