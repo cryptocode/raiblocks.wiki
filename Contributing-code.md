@@ -106,7 +106,7 @@ Tabs vs spaces is a [contentious issue](https://www.youtube.com/watch?v=SsoOG6Ze
 * When making changes, think about performance and scalability. Pick good data structures and think about algorithmic complexity. 
     * For small data sets, std::vector should be your to-go container, as a linear scan through contiguous memory is often faster than any alternative.
     * Nested loops yield quadratic behavior - is there an alternative? A typical example is removing an inner lookup loop with a map.
-* Keep 
+* Make sure your change doesn't conflict with the scalability characteristics described in the white paper. 
  
 ### Security
 Your code will be reviewed with security in mind, but please do your part before creating a pull request:
