@@ -116,7 +116,7 @@ Tabs vs spaces is a [contentious issue](https://www.youtube.com/watch?v=SsoOG6Ze
 Your code will be reviewed with security in mind, but please do your part before creating a pull request:
 
 * Familiarize yourself with best practices for writing secure C++ code. In particular:
-    * Read https://wiki.sei.cmu.edu/confluence/display/cplusplus
+    * Consult https://wiki.sei.cmu.edu/confluence/display/cplusplus
     * Avoid using ANSI C functions. Many of these are prone to buffer overruns.
     * Avoid using C strings and direct buffer manipulation.
 
