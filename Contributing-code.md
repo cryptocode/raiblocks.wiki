@@ -57,9 +57,8 @@ Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_sq
 
 # Code standard
 
-There aren't many hard rules, but please try to follow the style in the file you're editing. There are some guidelines however:
-
 ### Formatting
+
 * Set up your editor to use [tabs, not spaces](https://www.youtube.com/watch?v=SsoOG6ZeyUI). Use spaces for alignment. That way, you can use any tab size you want for you editor, but it will still look correct for other people.
 
 clang-format is used to enforce most of the formatting rules, such as:
