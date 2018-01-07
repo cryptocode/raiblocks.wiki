@@ -28,7 +28,9 @@ Build instructions are located here: https://github.com/clemahieu/raiblocks/wiki
 
 ### Add tests
 
-If you add new functionality, please consider adding a test to avoid regressions in the future. 
+If you add new functionality, please consider adding a test to avoid regressions in the future.
+
+The easiest way to get started writing your first test is to base it off one of the existing tests. You'll find these in the `core_test` directory.
 
 Make sure the RAIBLOCKS_TEST cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to rai_test_network. 
 
