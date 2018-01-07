@@ -3,7 +3,7 @@
 RaiBlocks is written in C++11 and supports Linux, macOS and Windows.
 
 ### Libraries
-To simplify writing cross platform code, we use Boost, including the async IO library (asio) for networking. Make sure you have the latest Boost version installed. On macOS, this is best accomplished via brew.
+To simplify writing efficient cross platform code, we use Boost, including the async IO library (asio) for networking. Make sure you have the latest Boost version installed. On macOS, this is best accomplished via brew.
 
 ### Submodules
 * cryptopp: Provides the implementation for blake2, AES and other cryptographic schemes.
