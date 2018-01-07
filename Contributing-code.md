@@ -68,7 +68,7 @@ Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_sq
 
 ### Formatting
 
-* Set up your editor to use [tabs, not spaces](https://www.youtube.com/watch?v=SsoOG6ZeyUI). Use tabs for indentation, and spaces for alignment <sup>[5](#formatting_tabs)</sup>. That way, you can use any tab size you want for you editor, but it will still look correct for other people.
+* Set up your editor to use tabs. Use tabs for indentation, and spaces for alignment <sup>[5](#formatting_tabs)</sup>. That way, you can use any tab size you want in your favorite editor, but it will still look correct for other people with different settings. Tabs vs spaces is a [contentious issue](https://www.youtube.com/watch?v=SsoOG6ZeyUI), but it really doesn't matter as long as everyone involved agrees on one of them.
 
 clang-format is used to enforce most of the formatting rules, such as:
 
@@ -89,22 +89,22 @@ Consider adding clang-format to your git commit hook, or install a plugin for yo
 ### Performance and scalabiliy considerations
 * When making changes, think about performance and scalability. Pick good data structures and think about algorithmic complexity. 
     * For small data sets, std::vector should be your to-go container, as a linear scan through contiguous memory is often faster than any alternative.
-    * Nested loops yield quadratic behavior - is there an alternative? A sample optimization is removing an inner lookup loop with a map.
+    * Nested loops yield quadratic behavior - is there an alternative? A typical example is removing an inner lookup loop with a map.
+* Keep 
  
 ### Security
-Your code will be reviewed with security in mind, but please do your part before creating a pull request.
+Your code will be reviewed with security in mind, but please do your part before creating a pull request:
 
 * Familiarize yourself with best practices for writing secure C++ code. In particular:
     * Read https://wiki.sei.cmu.edu/confluence/display/cplusplus
     * Avoid using ANSI C functions. Many of these are prone to buffer overruns.
-    * Avoid using C strings and direct buffer manipulation if you can avoid it.
+    * Avoid using C strings and direct buffer manipulation.
 
 * Use static analysis tools, such as valgrind, XCode instrumentation, linters and sanitizers. These tools are also great for debugging crashes and performance problems.
 
 # General tips
-* Read the [whitepaper](raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf)
-* Read the whitepaper again.
-* Read the code and don't be shy about asking questions if there are parts you don't understand.
+* Read the [white paper](raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf)
+* Peruse the code and don't be shy about asking questions if there are parts you don't understand.
 * Make sure you understand the GitHub workflow.
 * Participate in the community by reading and replying to GitHub issues, Reddit posts and tweets. This gives you a great insight into the pain points that exists with the software.
 
