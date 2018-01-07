@@ -42,19 +42,18 @@ Please run the tests before submitting a pull request. Go to the build directory
 ## Fork and do all your work on a branch
 RaiBlocks prefers the standard GitHub workflow. You create a fork of the RaiBlocks repository, make branches for features/issues, and commit and push these. 
 
-### Squash commits
-In the review process, you may get feedback, commit and push the changes, get more feedback, commit more changes, and son. 
-
-This leads to a messy git history, and makes stuff like bisecting harder.
-
-Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_squash)</sup>
-
 ### Resolve conflicts
 
 If time passes between your PR submission and the team accepting it, merge conflicts may occur due to new commits. In order for you PR to be accepted, you must resolve these conflicts.
 
 The preferred process is to rebase your changes, resolve any conflicts, and push your changes again. <sup>[2](#git_rebase_conflicts)</sup> <sup>[3](#git_merge_conflicts)</sup>
 
+### Squash commits
+In the review process, you may get feedback, commit and push the changes, get more feedback, commit more changes, and son. 
+
+This leads to a messy git history, and makes stuff like bisecting harder.
+
+Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_squash)</sup>
 
 # Code standard
 
@@ -69,7 +68,7 @@ clang-format is used to enforce most of the formatting rules, such as:
 * Space before open parenthesis.
 * Space after comma.
 
-Consider adding clang-format to your git commit hook, or install a plugin for your favorite IDE.
+Consider adding clang-format to your git commit hook, or install a plugin for your favorite IDE. The definition file `.clang-format` is located in the project root directory.
 
 ### Coding guidelines
 * Use `auto` type inference for local variables if it's clear from the context what the type will be. Use your best judgement, sometimes adding explicit types can increase readability <sup>[1](#auto_readability)</sup>
@@ -77,6 +76,14 @@ Consider adding clang-format to your git commit hook, or install a plugin for yo
 * Be liberal with `assert`. Use asserts to check invariants, not potential runtime errors, which should be handled gracefully. Asserts are for detecting bugs, not error handling.
 * Be liberal with BOOST_LOG statements
 * Add comments to explain complex and subtle situations, but avoid comments that reiterates what the code already says.
+
+### Performance and scalabiliy considerations
+* When making changes, think about performance and scalability. Pick good data structures and think about algorithmic complexity. 
+    * For small data sets, std::vector should be your to-go container, as a linear scan through contiguous memory is often faster than any alternative.
+    * Nested loops yield quadratic behavior - is there an alternative? A sample optimization is removing an inner lookup loop with a map.
+ 
+### Security
+* 
 
 # References
 <a name="auto_readability">[1]</a> http://www.acodersjourney.com/2016/02/c-11-auto/
