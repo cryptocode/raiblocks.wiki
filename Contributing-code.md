@@ -25,6 +25,7 @@ Build instructions are located here: https://github.com/clemahieu/raiblocks/wiki
 Please familiarize yourself with basic cmake usage, such as how to change cache variables via the command line, ccmake or CMake GUI. This is much more convenient that editing the CMakeLists.txt file directly.
 
 # Testing
+
 ### Add tests
 
 If you add new functionality, please consider adding a test to avoid regressions in the future. 
@@ -59,7 +60,7 @@ Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_sq
 
 ### Formatting
 
-* Set up your editor to use [tabs, not spaces](https://www.youtube.com/watch?v=SsoOG6ZeyUI). Use spaces for alignment. That way, you can use any tab size you want for you editor, but it will still look correct for other people.
+* Set up your editor to use [tabs, not spaces](https://www.youtube.com/watch?v=SsoOG6ZeyUI). Use tabs for indentation, and spaces for alignment <sup>[5](#formatting_tabs)</sup>. That way, you can use any tab size you want for you editor, but it will still look correct for other people.
 
 clang-format is used to enforce most of the formatting rules, such as:
 
@@ -100,3 +101,5 @@ Your code will be reviewed with security in mind, but please do your part before
 <a name="git_merge_conflicts">[3]</a> https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/
 
 <a name="git_squash">[4]</a>  https://github.com/todotxt/todo.txt-android/wiki/Squash-All-Commits-Related-to-a-Single-Issue-into-a-Single-Commit
+
+<a name="formatting_tabs">[5]</a> https://dmitryfrank.com/articles/indent_with_tabs_align_with_spaces
