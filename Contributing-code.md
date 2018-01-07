@@ -12,7 +12,7 @@ To simplify writing cross platform code, we use Boost, including the async IO li
 * miniupnp: This library is used to do port mapping if the gateway supports it.
 
 ### Building
-cmake is used to generate build files and project files for various IDE's.
+CMake is used to generate build files and project files for various IDE's.
 
 Build instructions are located here: https://github.com/clemahieu/raiblocks/wiki/Build-Instructions
 
