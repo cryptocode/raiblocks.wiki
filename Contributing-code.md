@@ -73,9 +73,9 @@ The preferred process is to rebase your changes, resolve any conflicts, and push
 ### Squash commits
 In the review process, you may get feedback, commit and push the changes, get more feedback, commit more changes, and son. 
 
-This leads to a messy git history, and makes stuff like bisecting harder.
+This can lead to a messy git history, and makes stuff like bisecting harder.
 
-Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_squash)</sup>
+Once your PR is OK'ed, please squash the commits into a one <sup>[4](#git_squash)</sup> if there are many "noisy" commits with minor changes and fixups.
 
 # Code standard
 
@@ -88,7 +88,7 @@ clang-format is used to enforce most of the formatting rules, such as:
 * Space before open parenthesis.
 * Space after comma.
 
-Consider adding clang-format to your git commit hook, or install a plugin in your favorite IDE. The definition file `.clang-format` is located in the project root directory.
+Please run `ci/clang-format-all.sh` before pushing your code to ensure that the formatting is good. If you want to do formatting from the IDE, chances are there's a plugin available. The definition file `.clang-format` is located in the project root directory.
 
 Make sure you set up your editor to use tabs. Use tabs for indentation, and spaces for alignment <sup>[5](#formatting_tabs)</sup>. That way, you can use any tab size you want in your favorite editor, but the code will still look good for people with different settings. 
 
