@@ -42,7 +42,9 @@ If you get a lot of failures, such as "frontier_req.begin" failing, make sure AC
 
 # GitHub and working with the team
 
-Communication is the key to working together efficiently. A good way to get in touch with the developers is to join the development channel on Discord. If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea. **Do not discuss security issues on public forums**
+Communication is the key to working together efficiently. A good way to get in touch with the developers is to join the development channel on Discord. If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea. 
+
+**Do not discuss security issues on public forums and channels**
 
 RaiBlocks is a friendly community, please help us keep it that way!
 
