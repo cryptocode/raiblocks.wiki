@@ -51,6 +51,19 @@ RaiBlocks is a friendly community, please help us keep it that way!
 ### Fork and do all your work on a branch
 RaiBlocks prefers the standard GitHub workflow. You create a fork of the RaiBlocks repository, make branches for features/issues, and commit and push these. 
 
+### Create pull requests
+Before:
+* Review your code locally. Have you followed the guidelines in this document?
+* Run tests
+* Commit and push your fork
+* Create pull request on the upstream repository:
+    * Make sure you add a description that clearly describes the purpose of the PR.
+    * If the PR solves one or more issues, please reference these in the description.
+
+After:
+* Check that CI completes successfully. If not, fix the problem and push an update.
+* Respond to comments and reviews in a timely fashion.
+
 ### Resolve conflicts
 
 If time passes between your pull request (PR) submission and the team accepting it, merge conflicts may occur due to activity on master, such as merging other PR's before yours. In order for your PR to be accepted, you must resolve these conflicts.
