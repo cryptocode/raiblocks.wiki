@@ -81,15 +81,18 @@ Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_sq
 
 ### Formatting
 
-* Set up your editor to use tabs. Use tabs for indentation, and spaces for alignment <sup>[5](#formatting_tabs)</sup>. That way, you can use any tab size you want in your favorite editor, but the code will still look good for people with different settings. Tabs vs spaces is a [contentious issue](https://www.youtube.com/watch?v=SsoOG6ZeyUI), but it really doesn't matter as long as everyone involved agrees on one of them.
-
 clang-format is used to enforce most of the formatting rules, such as:
 
+* Tabs for indentation.
 * Open braces go on new lines.
 * Space before open parenthesis.
 * Space after comma.
 
-Consider adding clang-format to your git commit hook, or install a plugin for your favorite IDE. The definition file `.clang-format` is located in the project root directory.
+Consider adding clang-format to your git commit hook, or install a plugin in your favorite IDE. The definition file `.clang-format` is located in the project root directory.
+
+Make sure you set up your editor to use tabs. Use tabs for indentation, and spaces for alignment <sup>[5](#formatting_tabs)</sup>. That way, you can use any tab size you want in your favorite editor, but the code will still look good for people with different settings. 
+
+Tabs vs spaces is a [contentious issue](https://www.youtube.com/watch?v=SsoOG6ZeyUI), but it really doesn't matter as long as everyone involved agrees on one of them.
 
 ### Coding guidelines
 * Use `auto` type inference for local variables if it's clear from the context what the type will be. Use your best judgement, sometimes adding explicit types can increase readability <sup>[1](#auto_readability)</sup>
