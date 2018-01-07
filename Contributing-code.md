@@ -54,7 +54,7 @@ RaiBlocks prefers the standard GitHub workflow. You create a fork of the RaiBloc
 ### Create pull requests
 Before:
 * Review your code locally. Have you followed the guidelines in this document?
-* Run tests
+* Run tests. Did you consider adding a test case for your feature?
 * Commit and push your fork
 * Create pull request on the upstream repository:
     * Make sure you add a description that clearly describes the purpose of the PR.
