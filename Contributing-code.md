@@ -29,7 +29,9 @@ Please familiarize yourself with basic cmake usage, such as how to change cache 
 
 If you add new functionality, please consider adding a test to avoid regressions in the future. 
 
-Make sure the BUILD_TESTING cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to rai_test_network. You can set these variables with `ccmake`, the CMake GUI, or through the command line (such as -DACTIVE_NETWORK=rai_test_network)
+Make sure the BUILD_TESTING cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to rai_test_network. 
+
+You can set these variables with `ccmake`, the CMake GUI, or through the command line (such as -DACTIVE_NETWORK=rai_test_network)
 
 ### Run tests before committing
 
