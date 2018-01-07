@@ -40,7 +40,7 @@ Please run the tests before submitting a PR. Go to the build directory and run t
 
 # GitHub and working with the team
 
-Communication is the key to working together efficiently. Please join the development channel on Discord. If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea.
+Communication is the key to working together efficiently. A good way to get in touch with the developers is to join the development channel on Discord. If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea. **Do not discuss security issues on public forums**
 
 RaiBlocks is a friendly community, please help us keep it that way!
 
@@ -96,6 +96,13 @@ Your code will be reviewed with security in mind, but please do your part before
     * Avoid using C strings and direct buffer manipulation if you can avoid it.
 
 * Use static analysis tools, such as valgrind, XCode instrumentation, linters and sanitizers. These tools are also great for debugging crashes and performance problems.
+
+# General tips
+* Read the [whitepaper](raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf)
+* Read the whitepaper again.
+* Read the code and don't be shy about asking questions if there are parts you don't understand.
+* Make sure you understand the GitHub workflow.
+* Participate in the community by reading and replying to GitHub issues, Reddit posts and tweets. This gives you a great insight into the pain points that exists with the software.
 
 # References
 <a name="auto_readability">[1]</a> http://www.acodersjourney.com/2016/02/c-11-auto/
