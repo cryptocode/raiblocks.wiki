@@ -11,20 +11,18 @@ To simplify writing cross platform code, we use Boost, including the async IO li
 * lmdb: The database library used for the ledger and wallet, with local patches for Windows. This is a very fast and portable key/value store with ordered keys.
 * miniupnp: This library is used to do port mapping if the gateway supports it.
 
+### Qt Wallet
+
+To build the GUI, set the RAIBLOCKS_GUI flag in cmake, The desktop wallet uses Qt5, but without the MOC compiler. Hence, you cannot use the signals and slots mechanism.
+
+The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in 'rai_wallet`
+
 ### Building
 CMake is used to generate build files and project files for various IDE's.
 
 Build instructions are located here: https://github.com/clemahieu/raiblocks/wiki/Build-Instructions
 
 Please familiarize yourself with basic cmake usage, such as how to change cache variables via the command line, ccmake or CMake GUI. This is much more convenient that editing the CMakeLists.txt file directly.
-
-# Enabling the Qt Wallet
-
-To build the GUI, set the RAIBLOCKS_GUI flag in cmake. This can be set via the command line, or by using `ccmake` or the CMake GUI.
-
-The desktop wallet uses Qt5, but without the MOC compiler. Hence, you cannot use the signals and slots mechanism.
-
-The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in 'rai_wallet`
 
 # Testing
 ### Add tests
