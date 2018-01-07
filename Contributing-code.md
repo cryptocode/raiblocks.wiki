@@ -17,12 +17,12 @@ To build the GUI, set the RAIBLOCKS_GUI flag in cmake, The desktop wallet uses Q
 
 The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in 'rai_wallet`
 
-### Building
+### Using CMake
 CMake is used to generate build files and project files for various IDE's.
 
-Build instructions are located here: https://github.com/clemahieu/raiblocks/wiki/Build-Instructions
-
 Please familiarize yourself with basic cmake usage, such as how to change cache variables via the command line, ccmake or CMake GUI. This is much more convenient that editing the CMakeLists.txt file directly.
+
+Build instructions are located here: https://github.com/clemahieu/raiblocks/wiki/Build-Instructions
 
 # Testing
 
