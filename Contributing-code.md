@@ -122,7 +122,7 @@ Your code will be reviewed with security in mind, but please do your part before
 
 * Use static analysis tools, such as valgrind, XCode instrumentation, linters and sanitizers. These tools are also great for debugging crashes and performance problems.
 
-# General tips
+# General tips for contributors
 * Read the [white paper](raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf)
 * Peruse the code and don't be shy about asking questions if there are parts you don't understand.
 * Make sure you understand the GitHub workflow.
