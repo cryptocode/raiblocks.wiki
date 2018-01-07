@@ -76,6 +76,7 @@ Consider adding clang-format to your git commit hook, or install a plugin for yo
 * Be liberal with `assert`. Use asserts to check invariants, not potential runtime errors, which should be handled gracefully. Asserts are for detecting bugs, not error handling.
 * Be liberal with BOOST_LOG statements
 * Add comments to explain complex and subtle situations, but avoid comments that reiterates what the code already says.
+* Use RAII and C++11 smart pointers to manage memory and other resources.
 
 ### Performance and scalabiliy considerations
 * When making changes, think about performance and scalability. Pick good data structures and think about algorithmic complexity. 
@@ -83,7 +84,14 @@ Consider adding clang-format to your git commit hook, or install a plugin for yo
     * Nested loops yield quadratic behavior - is there an alternative? A sample optimization is removing an inner lookup loop with a map.
  
 ### Security
-* 
+Your code will be reviewed with security in mind, but please do your part before creating a pull request.
+
+* Familiarize yourself with best practices for writing secure C++ code. In particular:
+    * Read https://wiki.sei.cmu.edu/confluence/display/cplusplus
+    * Avoid using ANSI C functions. Many of these are prone to buffer overruns.
+    * Avoid using C strings and direct buffer manipulation if you can avoid it.
+
+* Use static analysis tools, such as valgrind, XCode instrumentation, linters and sanitizers. These tools are also great for debugging crashes and performance problems.
 
 # References
 <a name="auto_readability">[1]</a> http://www.acodersjourney.com/2016/02/c-11-auto/
