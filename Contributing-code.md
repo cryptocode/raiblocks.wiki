@@ -102,7 +102,7 @@ Tabs vs spaces is a [contentious issue](https://www.youtube.com/watch?v=SsoOG6Ze
 * Use `auto` type inference for local variables if it's clear from the context what the type will be. Use your best judgement, sometimes adding explicit types can increase readability <sup>[1](#auto_readability)</sup>
 * Handle exceptions, including IO exceptions for file and network operations.
 * Be liberal with `assert`. Use asserts to check invariants, not potential runtime errors, which should be handled gracefully. Asserts are for detecting bugs, not error handling.
-* Be liberal with BOOST_LOG statements
+* Be liberal with BOOST_LOG statements, except in performance critical paths.
 * Add comments to explain complex and subtle situations, but avoid comments that reiterates what the code already says.
 * Use RAII and C++11 smart pointers to manage memory and other resources.
 
