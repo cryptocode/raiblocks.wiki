@@ -42,6 +42,8 @@ Please run the tests before submitting a pull request. Go to the build directory
 
 Communication is the key to working together efficiently. Please join the development channel on Discord. If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea.
 
+RaiBlocks is a friendly community, please help us keep it that way!
+
 ### Fork and do all your work on a branch
 RaiBlocks prefers the standard GitHub workflow. You create a fork of the RaiBlocks repository, make branches for features/issues, and commit and push these. 
 
