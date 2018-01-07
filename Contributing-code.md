@@ -17,7 +17,7 @@ Make sure you have the correct [Boost version](https://github.com/clemahieu/raib
 
 To build the GUI, set the RAIBLOCKS_GUI flag in cmake, The desktop wallet uses Qt5, but without the MOC compiler. Hence, you cannot use the signals and slots mechanism.
 
-The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in 'rai_wallet`
+The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in `rai_wallet`
 
 ### Using CMake
 CMake is used to generate build files and project files for various IDE's.
