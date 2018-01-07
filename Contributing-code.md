@@ -34,8 +34,6 @@ The easiest way to get started writing your first test is to base it off one of 
 
 Make sure the RAIBLOCKS_TEST cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to rai_test_network. 
 
-You can set these variables with `ccmake`, the CMake GUI, or through the command line (such as -DACTIVE_NETWORK=rai_test_network)
-
 ### Run tests before creating a pull request
 
 Please run the tests before submitting a PR. Go to the build directory and run the core_test binary.
