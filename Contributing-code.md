@@ -46,7 +46,7 @@ Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_sq
 
 If time passes between your PR submission and the team accepting it, merge conflicts may occur due to new commits. In order for you PR to be accepted, you must resolve these conflicts.
 
-The preferred process is to rebase your changes, resolve any conflicts, and push your changes again. <sup>[2](#git_rebase_conflicts)</sup> <sup>[3](#git_merge_conlicts)</sup>
+The preferred process is to rebase your changes, resolve any conflicts, and push your changes again. <sup>[2](#git_rebase_conflicts)</sup> <sup>[3](#git_merge_conflicts)</sup>
 
 
 # Code standard
