@@ -70,12 +70,14 @@ If time passes between your pull request (PR) submission and the team accepting 
 
 The preferred process is to rebase your changes, resolve any conflicts, and push your changes again. <sup>[2](#git_rebase_conflicts)</sup> <sup>[3](#git_merge_conflicts)</sup>
 
-### Squash commits
-In the review process, you may get feedback, commit and push the changes, get more feedback, commit more changes, and son. 
+### Consider squashing commits
+In the review process, you're likely to get feedback. You'll commit and push more changes, get more feedback, etc. 
 
-This can lead to a messy git history, and makes stuff like bisecting harder.
+This can lead to a messy git history, and can make stuff like bisecting harder.
 
-Once your PR is OK'ed, please squash the commits into a one <sup>[4](#git_squash)</sup> if there are many "noisy" commits with minor changes and fixups.
+Once your PR is OK'ed, please squash the commits into a one <sup>[4](#git_squash)</sup> if there are many "noisy" commits with minor changes and fixups. 
+
+If the individual commits are clean and logically separate, then no squashing is necessary.
 
 # Code standard
 
