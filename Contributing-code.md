@@ -41,7 +41,27 @@ There aren't many hard rules yet, but please do try to follow the style in the f
 
 # GitHub
 
+## Fork and do all your work on a branch
+RaiBlocks prefers the standard GitHub workflow. You create a fork of the RaiBlocks repository, make branches for features/issues, and commit and push these. 
+
 ## Squash commits
+In the review process, you may get feedback, commit and push the changes, get more feedback, commit more changes, and son. 
+
+This leads to a messy git history, and makes stuff like bisecting harder.
+
+Once your PR is OK'ed, please squash all the commits into a one <sup>[4](#git_squash)</sup>
+
+## Resolve conflicts
+
+If time passes between your PR submission and the team accepting it, merge conflicts may occur due to new commits. In order for you PR to be accepted, you must resolve these conflicts.
+
+The preferred process is to rebase your changes, resolve any conflicts, and push your changes again. <sup>[2](#git_rebase_conflicts)</sup> <sup>[3](#git_merge_conlicts)</sup>
 
 # References
 <a name="auto_readability">[1]</a> http://www.acodersjourney.com/2016/02/c-11-auto/
+
+<a name="git_rebase_conflicts">[2]</a> https://help.github.com/articles/resolving-merge-conflicts-after-a-git-rebase/
+
+<a name="git_merge_conflicts">[3]</a> https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/
+
+<a name="git_squash">[4]</a>  https://github.com/todotxt/todo.txt-android/wiki/Squash-All-Commits-Related-to-a-Single-Issue-into-a-Single-Commit
