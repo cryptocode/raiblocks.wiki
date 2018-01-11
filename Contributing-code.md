@@ -81,7 +81,7 @@ Once your PR is OK'ed, please squash the commits into a one <sup>[4](#git_squash
 
 If the individual commits are clean and logically separate, then no squashing is necessary.
 
-Note that you can also update the last commit with `git commit --amend`
+Note that you can also update the last commit with `git commit --amend`. Say your last commit had a typo. Instead of committing and having to squash it later, simply commit with amend and push the branch.
 
 # Code standard
 
