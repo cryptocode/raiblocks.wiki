@@ -72,6 +72,14 @@ If time passes between your pull request (PR) submission and the team accepting 
 
 The preferred process is to rebase your changes, resolve any conflicts, and push your changes again. <sup>[2](#git_rebase_conflicts)</sup> <sup>[3](#git_merge_conflicts)</sup>
 
+* Check out your branch
+* git fetch upstream
+* git rebase upstream/master
+* Resolve conflicts in your favorite editor
+* git add <conflicted file>
+* git rebase --continue
+* Commit and push your branch
+
 ### Consider squashing or amending commits
 In the review process, you're likely to get feedback. You'll commit and push more changes, get more feedback, etc. 
 
