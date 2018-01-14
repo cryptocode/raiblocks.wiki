@@ -76,7 +76,7 @@ The preferred process is to rebase your changes, resolve any conflicts, and push
 * git fetch upstream
 * git rebase upstream/master
 * Resolve conflicts in your favorite editor
-* git add <conflicted file>
+* git add filename
 * git rebase --continue
 * Commit and push your branch
 
