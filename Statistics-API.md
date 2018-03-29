@@ -1,6 +1,6 @@
 # Overview
 
-The statistics API ("stats") provides a way for the C++ node to record and report detailed counter and sampling information. Statistics are optionally logged to separate stat files. 
+The internal statistics API (rai::stat) provides a way for the C++ node to record and report detailed counter and sampling information. Statistics are optionally logged to separate stat files. 
 
 The "statistics" RPC command can be used by external processes to query counters and samples. Useful for diagnostics, and monitoring/display in admin consoles.
 
@@ -63,9 +63,10 @@ ASSERT_EQ (0, system.nodes[0]->stats.count (rai::stat::type::error, rai::stat::d
 * Qt visualization of stats in the develop wallet. There's a prototype, but it requires a newer Qt version and I'd
 like the internal stats API to settle before completing this.
 * Pluggable log sinks. Currently files and json objects sinks are implemented. In the future, HTTP/TCP endpoint, etc can be added.
-* Websocket server to expose realtime stats?
+* Enhance the RPC action to allow querying specific counters and samples.
 * Split key into constituents and pass to observer, since it may be observing on type-level, but want detail/direction info as well
 * Make stat_log_sink#to_object type safe. Possibly a good place to employ static polymorphism (CRTP)
+* Websocket server to expose realtime stats?
 
 ## Log file example
 
