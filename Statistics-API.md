@@ -1,10 +1,10 @@
 # Overview
 
-The statistics API ("stats") provides a way for the Node to record and report detailed counter and sampling information.
+The statistics API ("stats") provides a way for the C++ node to record and report detailed counter and sampling information. Statistics are optionally logged to separate stat files, and an RPC command can be used by external processes to query counters and samples.
 
 ## API
 
-* A simple "add" and "inc" (for increment) API is used to record events, such as bytes arriving at the network or blocks being put into the ledger. Events can be recorded at either the *type* level or the *detail* level. If recorded at the detail level, the count for the type level is updated as well.
+* A simple API is used to record events, such as bytes arriving at the network or blocks being put into the ledger. Events can be recorded at either the *type* level or the *detail* level. If recorded at the detail level, the count for the type level is updated as well.
 * Counters can be queried at the type or detail level.
 * Observers can register interest at the type or detail level, and for both counters and samples.
 * If configured, sampling is done at the configured interval automatically. N samplings are kept in a ring buffer. There is no overhead if sampling is disabled.
