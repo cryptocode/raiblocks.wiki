@@ -9,14 +9,14 @@ The "statistics" RPC command can be used by external processes to query counters
 * A simple API is used to record events, such as bytes arriving at the network or blocks being put into the ledger. Events can be recorded at either the *type* level or the *detail* level. If recorded at the detail level, the count for the type level is updated as well.
 * Counters can be queried at the type or detail level.
 * Observers can register interest at the type or detail level, and for both counters and samples.
-* If configured, sampling is done at the configured interval automatically. N samplings are kept in a ring buffer. There is no overhead if sampling is disabled.
+* If configured, sampling is done at the configured interval automatically. N samples are kept in a ring buffer. There is no overhead if sampling is disabled.
 * A log sink interface allows counters and samples to be exported in various formats, currently CVS files and JSON objects.
 * An RPC action is available to report statistics as JSON
 
 
 ### Examples
 ```
-// Add to outbound traffic counter (measured in bytes, sampling is bps)
+// Add to outbound traffic counter
 this->node.stats.add (rai::stat::type::traffic, rai::stat::dir::out, size_a);
 
 // Increment outbound publish message counter
@@ -66,9 +66,8 @@ node.stats.observe_sample (rai::stat::type::traffic, rai::stat::dir::in, [this_w
 ## Future improvements / ideas
 
 
-* Make sampling rates, units, etc, configurable at both type and detail levels. Currently all event have the same sampling interval.
-* Qt visualization of stats in the develop wallet. There's a prototype, but it requires a newer Qt version and I'd
-like the internal stats API to settle before completing this.
+* Make sampling rates, units, etc, configurable at both type and detail levels. Currently all event have the same interval.
+* Qt visualization of stats in the developer wallet. There's a prototype for traffic stats, but it requires a newer Qt version and I'd like the internal stats API to settle before completing this.
 * Pluggable log sinks. Currently files and json objects sinks are implemented. In the future, HTTP/TCP endpoint, etc can be added.
 * Enhance the RPC action to allow querying specific counters and samples.
 * Split key into constituents and pass to observer, since it may be observing on type-level, but want detail/direction info as well
