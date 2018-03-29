@@ -72,6 +72,7 @@ node.stats.observe_sample (rai::stat::type::traffic, rai::stat::dir::in, [this_w
 * Enhance the RPC action to allow querying specific counters and samples.
 * Split key into constituents and pass to observer, since it may be observing on type-level, but want detail/direction info as well
 * Make stat_log_sink#to_object type safe. Possibly a good place to employ static polymorphism (CRTP)
+* Reduce lock granularity. Stat recording is fast, especially when sampling is turned off (default), but if contention becomes an issue, locking can be performed at the key level (type, detail, direction).
 * Websocket server to expose realtime stats?
 
 ## Log file example
