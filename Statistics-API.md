@@ -56,11 +56,12 @@ ASSERT_EQ (0, system.nodes[0]->stats.count (rai::stat::type::error, rai::stat::d
 
 ## Future improvements / ideas
 
+
+* Make sampling rates, units, etc, configurable at both type and detail levels. Currently all event have the same sampling interval.
 * Qt visualization of stats in the develop wallet. There's a prototype, but it requires a newer Qt version and I'd
 like the internal stats API to settle before completing this.
 * Pluggable log sinks. Currently files and json objects sinks are implemented. In the future, HTTP/TCP endpoint, etc can be added.
 * Websocket server to expose realtime stats?
-* Make sampling rates, units, etc, configurable at both type and detail levels
 * Split key into constituents and pass to observer, since it may be observing on type-level, but want detail/direction info as well
 * Make stat_log_sink#to_object type safe. Possibly a good place to employ static polymorphism (CRTP)
 
