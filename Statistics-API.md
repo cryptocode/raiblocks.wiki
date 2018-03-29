@@ -31,6 +31,12 @@ if (insufficient_work)
 
 // Querying a count in a test
 ASSERT_EQ (0, system.nodes[0]->stats.count (rai::stat::type::error, rai::stat::detail::bad_sender));
+
+// Observe sample, e.g. for graphing purposes
+node.stats.observe_sample (rai::stat::type::traffic, rai::stat::dir::in, [this_w](boost::circular_buffer<rai::stat_datapoint> & buff)
+{
+    ...
+}
 ```
 
 ## Configuration
