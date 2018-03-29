@@ -1,6 +1,8 @@
 # Overview
 
-The statistics API ("stats") provides a way for the C++ node to record and report detailed counter and sampling information. Statistics are optionally logged to separate stat files, and an RPC command can be used by external processes to query counters and samples.
+The statistics API ("stats") provides a way for the C++ node to record and report detailed counter and sampling information. Statistics are optionally logged to separate stat files. 
+
+The "statistics" RPC command can be used by external processes to query counters and samples. Useful for diagnostics, and monitoring/display in admin consoles.
 
 ## API
 
