@@ -1,6 +1,6 @@
 # About the code base
 
-RaiBlocks is written in C++11 and supports Linux, macOS and Windows.
+Nano is written in C++14 and supports Linux, macOS and Windows.
 
 ### Libraries
 We use Boost to help us write efficient cross platform code, including the async IO library for networking (asio)
@@ -48,10 +48,10 @@ Communication is the key to working together efficiently. A good way to get in t
 
 **Do NOT discuss potential security vulnerabilities on the issue tracker, public forums or open discussion channels**
 
-RaiBlocks is a friendly community, please help us keep it that way!
+Nano is a friendly community, please help us keep it that way!
 
 ### Fork and do all your work on a branch
-RaiBlocks prefers the standard GitHub workflow. You create a fork of the RaiBlocks repository, make branches for features/issues, and commit and push these. 
+Nano prefers the standard GitHub workflow. You create a fork of the Nano repository, make branches for features/issues, and commit and push these. 
 
 ### Create pull requests
 Before:
