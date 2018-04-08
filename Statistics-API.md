@@ -79,7 +79,7 @@ node.stats.observe_sample (rai::stat::type::traffic, rai::stat::dir::in, [this_w
 
 counters.stat
 
-As specified in config.json, counters are logged every 5 seconds, and the file rotates after 5 log cycles.
+As specified in the example config, sampling interval is 1 second, stats are logged every 5 seconds, and the file rotates after 5 log cycles.
 
 ```
 counters,2018.03.29 01:45:36
@@ -102,7 +102,7 @@ counters,2018.03.29 01:45:41
 
 samples.stat
 
-As specified in the config, logging is done every 5 seconds and the sampling capacity is 5 (how many samplings are kept)
+As specified in the example config, logging is done every 5 seconds and the sampling capacity is 5 (how many samplings are kept)
 
 ```
 samples,2018.03.29 01:45:36
