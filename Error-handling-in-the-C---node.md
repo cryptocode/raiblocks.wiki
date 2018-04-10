@@ -1,6 +1,6 @@
 # Overview
 
-The C++ node has traditionally used `bool` to communicate the result of a function, where false indicates success, which is in line with 0 being success for integral error codes in C/C++.
+The C++ node has traditionally used `bool` to communicate the result of a function, where false indicates success. This is in line with the convention of zero indicating success for integral error codes in C/C++.
 
 Modern C++ support `std::error_code` which has several advantages over bool/int return codes:
 
@@ -58,11 +58,10 @@ REGISTER_ERROR_ENUM (rai::error_rpc)
 To associate error messages with our error codes, we need to implement std::error_category, as well as an implementation of `make_error_code`:
 
 ```
-namespace
-{
 /** RPC handler errors */
-struct rpc_handler_error_category : std::error_category
+class rpc_handler_error_category : public std::error_category
 {
+public:
     const char * name () const noexcept override
     {
         return "rpc_handler";
@@ -80,7 +79,6 @@ struct rpc_handler_error_category : std::error_category
         }
     }
 };
-}
 
 /** Make error code for rpc_handler */
 std::error_code rai::make_error_code (rai::error_rpc err)
