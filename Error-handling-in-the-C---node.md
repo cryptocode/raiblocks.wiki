@@ -139,7 +139,7 @@ void rai::rpc_handler::account_create ()
 
 Notice how we're not repeating error strings, but rather uses the message associated with the error code. This ensures that error messages are consistent across the system.
 
-Sometimes an error_code may be of an unknown types. For this, check the category:
+Sometimes an error_code may be of an unknown type. For this, check the category:
 
 ```C++
 std::error_code ec = process ();
