@@ -55,30 +55,20 @@ REGISTER_ERROR_ENUM (rai::error_rpc)
 
 ### cpp file
 
-To associate error messages with our error codes, we need to implement std::error_category, as well as an implementation of `make_error_code`:
+To associate error messages with our error codes, we need to implement `message`, as well as an implementation of `make_error_code`:
 
 ```C++
-/** RPC handler errors */
-class rpc_handler_error_category : public std::error_category
+std::string rai::error_rpc_category::message (int ev) const
 {
-public:
-    const char * name () const noexcept override
+    // Typesafe exchaustive switch
+    switch (static_cast<rai::error_rpc> (ev))
     {
-        return "rpc_handler";
+        case rai::error_rpc::unknown:
+            return "Unknown error";
+        case rai::error_rpc::control_disabled:
+            return "RPC control is disabled";
     }
-
-    std::string message (int ev) const override
-    {
-        // Typesafe exchaustive switch
-        switch (static_cast<rai::error_rpc> (ev))
-        {
-            case rai::error_rpc::unknown:
-                return "Unknown error";
-            case rai::error_rpc::control_disabled:
-                return "RPC control is disabled";
-        }
-    }
-};
+}
 
 /** Make error code for rpc_handler */
 std::error_code rai::make_error_code (rai::error_rpc err)
