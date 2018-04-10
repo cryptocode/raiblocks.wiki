@@ -139,7 +139,7 @@ void rai::rpc_handler::account_create ()
 
 Notice how we're not repeating error strings, but rather uses the message associated with the error code. This ensures that error messages are consistent across the system.
 
-# std::expected
+# Using std::expected
 
 Below is an example of using std::expected with std::error_code. 
 
