@@ -140,7 +140,9 @@ Notice how we're not repeating error strings, but rather uses the message associ
 
 # std::expected
 
-Example, which works with std::error_code. We return either an `account_info` or a `std::error_code`
+Below is an example of using std::expected with std::error_code. 
+
+We return either an `account_info` object or a `std::error_code`
 
 ```
 expected<rai::account_info, std::error_code> rai::block_store::account_get ()
@@ -161,7 +163,7 @@ expected<rai::account_info, std::error_code> rai::block_store::account_get ()
     return res;
 }
 
-...
+... later on
 
 // Get account or error
 auto info (store.account_get ());
