@@ -25,13 +25,13 @@ There's a bit of setup needed to use error codes in a new module/file/class. Thi
 ### hpp file
 The first step is to to include the error header:
 
-```
+```C++
 #include <rai/lib/errors.hpp>
 ```
 
 Next, define your error codes. In this example, we're adding RPC-related errors. The convention is to put file-level enums in the `rai` namespace, and prefix it with `error_<module name>`. This makes the use-site syntax readable:
 
-```
+```C++
 namespace rai
 {
 enum class error_rpc
@@ -49,7 +49,7 @@ Since this is a lot of boilerplate, a convenience macro is provided.
 
 Put this line at the end of the header file:
 
-```
+```C++
 REGISTER_ERROR_ENUM (rai::error_rpc)
 ```
 
@@ -57,7 +57,7 @@ REGISTER_ERROR_ENUM (rai::error_rpc)
 
 To associate error messages with our error codes, we need to implement std::error_category, as well as an implementation of `make_error_code`:
 
-```
+```C++
 /** RPC handler errors */
 class rpc_handler_error_category : public std::error_category
 {
@@ -145,7 +145,7 @@ Below is an example of using std::expected with std::error_code.
 
 We return either an `account_info` object or a `std::error_code`
 
-```
+```C++
 expected<rai::account_info, std::error_code> rai::block_store::account_get ()
 {
     expected<rai::account_info, std::error_code> res;
