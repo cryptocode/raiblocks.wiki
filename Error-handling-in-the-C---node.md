@@ -139,6 +139,21 @@ void rai::rpc_handler::account_create ()
 
 Notice how we're not repeating error strings, but rather uses the message associated with the error code. This ensures that error messages are consistent across the system.
 
+Sometimes an error_code may be of an unknown types. For this, check the category:
+
+```C++
+std::error_code ec = process ();
+
+// Is it a block_store error?
+if (error.category() == rai::blockstore_error_category::category())
+{
+    switch (error.value())
+    {
+        ...
+    }
+}
+```
+
 # Using std::expected
 
 Below is an example of using std::expected with std::error_code. 
