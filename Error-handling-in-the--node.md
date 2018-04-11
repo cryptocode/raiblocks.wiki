@@ -161,7 +161,7 @@ expected<rai::account_info, std::error_code> rai::block_store::account_get (...)
     
     if (something_bad)
     {
-        res = make_unexpected (make_error_code (error::missing_account));
+        res = unexpected_error (error::missing_account);
     }
     else
     {
