@@ -163,7 +163,7 @@ Below is an example of using std::expected with std::error_code.
 We return either an `account_info` object or a `std::error_code`
 
 ```C++
-expected<rai::account_info, std::error_code> rai::block_store::account_get ()
+expected<rai::account_info, std::error_code> rai::block_store::account_get (...)
 {
     expected<rai::account_info, std::error_code> res;
     
@@ -173,7 +173,7 @@ expected<rai::account_info, std::error_code> rai::block_store::account_get ()
     }
     else
     {
-        rai::account_info info (node->get_account_info ());
+        rai::account_info info (node->get_account_info (...));
         res = info;
     }
     
@@ -181,18 +181,25 @@ expected<rai::account_info, std::error_code> rai::block_store::account_get ()
 }
 ```
 
-Later on, let's call account_get and get either an account or an error:
+Let's call account_get and get either an account or an error:
 
 ```C++
-auto info (store.account_get ());
+// Get an account
+auto info (store.account_get (transaction, pending_key.account));
 if (info)
 {
-    // Success, use account info
-    std::cout << "Head: " << info->head << std::endl;
+    // We definitely have an account. We use the account_info fields via the arrow operator
+    check_account (info->rep_block);
 }
 else
 {
-    // Failure, print error message
-    std::err << info.error ().message () << std::endl;
+    // Conveniently, the error has a message attached to it.
+    status->setText ("Could not query account information: " + info.error ().message ()));
+
+    // And of course error codes
+    if (info.error () == error_common::missing_account)
+    {
+        // Do something special
+    }
 }
 ```
