@@ -50,15 +50,16 @@ namespace rai
 }
 ```
 
-The final step in the header is to register the enum in the `std` namespace. This is one of few times where it's okay (and required) to do this. We also need to define a `make_error_code` for our enum, which also needs a `std::error_category` implementation.
-
-Since this is a lot of boilerplate, a convenience macro is provided. 
-
-Put this line at the very end of the header file:
+The final step in the header is to register the error codes. Put this line at the very end of the header file:
 
 ```C++
 REGISTER_ERROR_CODES (error_rpc)
 ```
+You can have multiple error code enums per file, of course.
+
+Using this convenience macro isn't strictly necessary, but it saves you from a lot of boiler plate code you'd otherwise need to write or each error code.
+
+In short, the macro registers the error code enum in the `std` namespace. This is one of few times where it's okay (and required) to do this. It also need to define a `make_error_code` for our enum, as well as a `std::error_category` declaration.
 
 *Note: If you break the convention of using `rai` as the namespace for the error enum, you'll have to implement the boilerplate manually.*
 
