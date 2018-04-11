@@ -176,6 +176,8 @@ expected<rai::account_info, std::error_code> rai::block_store::account_get (...)
 }
 ```
 
+Note that `unexpected_error (x)` is a short-hand for `make_unexpected (make_error (x))`
+
 Let's call `account_get` which returns either an account or an error:
 
 ```C++
