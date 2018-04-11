@@ -54,10 +54,10 @@ The final step in the header is to register the enum in the `std` namespace. Thi
 
 Since this is a lot of boilerplate, a convenience macro is provided. 
 
-Put this line at the end of the header file:
+Put this line at the very end of the header file:
 
 ```C++
-REGISTER_ERROR_ENUM (error_rpc)
+REGISTER_ERROR_CODES (error_rpc)
 ```
 
 *Note: If you break the convention of using `rai` as the namespace for the error enum, you'll have to implement the boilerplate manually.*
@@ -79,7 +79,7 @@ std::string rai::error_rpc_messages::message (int ev) const
     }
 }
 ```
-Note that error_rpc_messages is automatically declared for you by REGISTER_ERROR_ENUM - you only need to implement the message function.
+Note that error_rpc_messages is automatically declared for you by REGISTER_ERROR_CODES - you only need to implement the message function.
 
 # Using std:error_code
 
@@ -146,7 +146,7 @@ if (error.category() == rai::error_blockstore_category())
 }
 ```
 
-Note that `error_blockstore_category ()` is generated automatically for you by REGISTER_ERROR_ENUM.
+Note that `error_blockstore_category ()` is generated automatically for you by REGISTER_ERROR_CODES.
 
 # Using std::expected
 
