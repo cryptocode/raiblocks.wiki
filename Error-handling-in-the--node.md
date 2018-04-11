@@ -97,16 +97,7 @@ void rai::rpc_handler::account_create ()
             auto existing (node.wallets.items.find (wallet));
             if (existing != node.wallets.items.end ())
             {
-                const bool generate_work = request.get<bool> ("work", true);
-                rai::account new_key (existing->second->deterministic_insert (generate_work));
-                if (!new_key.is_zero ())
-                {
-                    ...
-                }
-                else
-                {
-                    ec = make_error_code (error_common::wallet_locked);
-                }
+                // All good
             }
             else
             {
