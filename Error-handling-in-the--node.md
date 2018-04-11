@@ -211,20 +211,20 @@ if (val)
 }
 else
 {
-    std::cerr << "ERROR: " << val.error ().message () << std::endl;
+    std::cerr << "ERROR MESSAGE: " << val.error ().message () << std::endl;
 }
 ```
 
 Finally, just to show that we don't have to use std::error_code with `expected`:
 
 ```C++
-expected<std::string, bool> val = make_unexpected (true);
+expected<std::string, int> val = make_unexpected (12);
 if (val)
 {
     std::cerr << "OK: " << val.value () << std::endl;
 }
 else
 {
-    std::cerr << (val.error () ? "true" : "false") << std::endl;
+    std::cerr << "INTEGER ERROR:" << val.error() << std::endl;
 }
 ```
