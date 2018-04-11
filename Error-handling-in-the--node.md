@@ -11,15 +11,15 @@ Modern C++ support `std::error_code` which has several advantages over bool/int 
 
 # Defining error codes
 
-## Common/shared errors
+## Common error codes
 The file `errors.hpp` lists all the _common_ error codes, which are shared by all Node files. If you add a new common error code, also update `error.cpp` file with a descriptive message (you will get a compile error if you forget)
 
-## File- or class specific errors
-Each file or class can define their own error codes, at any level suitable for the use case at hand. For instance, the RPC file contains an error enum at the top of the header file, making the error codes available to all RPC-related classes. 
+## Specific error codes
+An error enum can be defined for any file or class. For instance, the RPC file contains an error enum at the top of the header file, making the error codes available to all RPC-related classes.
 
-In other cases, it may make sense to put the error enum inside a class. These error codes will only be available to this specific class.
+In other cases, it may make sense to associate error codes with a class. These error codes will only be available to this specific class.
 
-## Implementation details
+## Adding error codes
 There's a bit of setup needed to use error codes in a new module/file/class. This is a one-time job, after which adding new error codes is trivial.
 
 ### hpp file
@@ -43,15 +43,17 @@ enum class error_rpc
 }
 ```
 
-The final step in the header is to register the enum in the `std` namespace. This is one of few times where it's okay (and required) to do this. We also need to define a `make_error_code` for our enum.
+The final step in the header is to register the enum in the `std` namespace. This is one of few times where it's okay (and required) to do this. We also need to define a `make_error_code` for our enum, which also needs a `std::error_category` implementation.
 
 Since this is a lot of boilerplate, a convenience macro is provided. 
 
 Put this line at the end of the header file:
 
 ```C++
-REGISTER_ERROR_ENUM (rai::error_rpc)
+REGISTER_ERROR_ENUM (error_rpc)
 ```
+
+*Note: If you break the convention of using `rai` as the namespace for the error enum, you'll have to implement the category class manually.*
 
 ### cpp file
 
