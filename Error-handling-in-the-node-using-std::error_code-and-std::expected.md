@@ -1,15 +1,15 @@
 # Overview
 
-The C++ node has traditionally used `bool` to communicate the result of a function, where false indicates success. This is in line with the convention of zero indicating success for integral error codes in C/C++.
+The node has traditionally used `bool` to communicate the result of a function, where false indicates success. This is in line with the convention of zero indicating success for integral error codes in C/C++.
 
 C++11 introduced `std::error_code` which has several advantages over bool return codes:
 
-* They convey the precise reason for failures.
-* The error codes are type safe enums. Forgetting to associate an error message leads to a compile error. Switching over class-enums without a default branch requires exhaustive matching.
-* All error codes have a descriptive error message. Instead of repeating error messages several places, you define it once. This enforces consistent error reporting and simplifies refactoring.
-* Checking an error is no longer negated, making code more intuitive to read: `if (ec) {...}`
+* They convey the precise reason for a failure.
+* The error codes are type safe enums. Switching over class-enums without a default case doesn't compile without exhaustive matching. For instance, this means that forgetting to associate an error message with an error code leads to a compile error
+* All error codes have a descriptive message. Instead of repeating error messages several places, you define it once. This enforces consistent error reporting and simplifies refactoring.
+* Checking for errors is no longer negated, making code more intuitive to read: `if (ec) {...}`
 
-C++1x will likely standarize `std::expected`, a proposed mechanism for returning Rust-style "Either" values, i.e. either a value or an error code. The Node error handling PR includes an implementation called expected-light.
+C++20 will likely standardize `std::expected`, a proposed mechanism for returning Rust- and Haskell style "either" types, i.e. either a value or an error code. The node includes an implementation called `expected-light`, which will be removed once the compilers implements the standard.
 
 * `std::expected` works great with `std::error_code`. Both can be used standalone or in combination.
 * Return values works like `optional`, but with error codes.
