@@ -41,12 +41,12 @@ Next, define your error codes. In this example, we're adding RPC-related errors.
 ```C++
 namespace rai
 {
-enum class error_rpc
-{
+    enum class error_rpc
+    {
 	unknown,
 	control_disabled,
         ...
-};
+    };
 }
 ```
 
