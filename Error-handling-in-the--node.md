@@ -7,8 +7,14 @@ C++11 introduced `std::error_code` which has several advantages over bool return
 * They convey the precise reason for failures.
 * The error codes are type safe enums. Forgetting to associate an error message leads to a compile error. Switching over class-enums without a default branch requires exhaustive matching.
 * All error codes have a descriptive error message. Instead of repeating error messages several places, you define it once. This enforces consistent error reporting and simplifies refactoring.
-* `std::error_code` works great with `std::expected`, a proposed standard for returning Rust-style "Either" values, i.e. either a value or an error code.
 * Checking an error is no longer negated, making code more intuitive to read: `if (error) {...}`
+
+C++1x will like feature std::expected, a proposed standard for returning Rust-style "Either" values, i.e. either a value or an error code. The Node error handling PR includes an implementation called expected-light.
+
+* `std::expected` works great with `std::error_code`. Both can be used standalone or in combination.
+* Return values works like `optional`, but with error codes.
+* Efficiently implemented, values and errors share the same memory space.
+
 
 # Defining error codes
 
