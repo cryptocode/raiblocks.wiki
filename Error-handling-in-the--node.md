@@ -26,7 +26,7 @@ An error enum can be defined for any file or class. For instance, the RPC file c
 
 In other cases, it may make sense to associate error codes with a class. These error codes will only be available to this specific class.
 
-## Adding error codes
+## Adding new error codes
 There's a bit of setup needed to use error codes in a new module/file/class. This is a one-time job, after which adding new error codes is trivial.
 
 ### hpp file
