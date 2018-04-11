@@ -150,6 +150,8 @@ Note that `error_blockstore_category ()` is generated automatically for you by R
 
 # Using std::expected
 
+Sometimes you need to return either a value or an error code. This is what std::expected is for.
+
 Below is an example of using std::expected with std::error_code. 
 
 We return either an `account_info` object or a `std::error_code`
