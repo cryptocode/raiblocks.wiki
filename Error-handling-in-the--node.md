@@ -2,10 +2,11 @@
 
 The C++ node has traditionally used `bool` to communicate the result of a function, where false indicates success. This is in line with the convention of zero indicating success for integral error codes in C/C++.
 
-Modern C++ support `std::error_code` which has several advantages over bool/int return codes:
+C++11 introduced `std::error_code` which has several advantages over bool return codes:
 
-* The error codes are type safe enums. Forgetting to associate an error message leads to a compile error.
-* An error code have a descriptive error message attached to it. Instead of repeating error messages several places, you define it once.
+* They convey the precise reason for failures.
+* The error codes are type safe enums. Forgetting to associate an error message leads to a compile error. Switching over class-enums without a default branch requires exhaustive matching.
+* All error codes have a descriptive error message. Instead of repeating error messages several places, you define it once. This enforces consistent error reporting and simplifies refactoring.
 * `std::error_code` works great with `std::expected`, a proposed standard for returning Rust-style "Either" values, i.e. either a value or an error code.
 * Checking an error is no longer negated, making code more intuitive to read: `if (error) {...}`
 
@@ -29,7 +30,7 @@ The first step is to to include the error header:
 #include <rai/lib/errors.hpp>
 ```
 
-Next, define your error codes. In this example, we're adding RPC-related errors. The convention is to put file-level enums in the `rai` namespace, and prefix it with `error_<module name>`. This makes the use-site syntax readable:
+Next, define your error codes. In this example, we're adding RPC-related errors. **The convention is to put the error enum in the `rai` namespace, and prefix it with `error_<module name>`.** This makes the use-site syntax more readable.
 
 ```C++
 namespace rai
@@ -129,17 +130,30 @@ void rai::rpc_handler::account_create ()
 }
 ```
 
+By convention, error_code variables are named *ec* or *ec_l* in local variables, and *ec_a* when passed as parameters.
+
 Notice how we're not repeating error strings, but rather uses the message associated with the error code. This ensures that error messages are consistent across the system.
 
-Sometimes an error_code may be of an unknown type. For this, check the category:
+## Compare error codes
+If you know the error category, just compare against the enum value:
+
+```C++
+if (ec == error_common::bad_account_number)
+{
+    ...
+}
+```
+
+## Compare error categories
+*Important:* Per C++11 spec, the error codes may not be unique across error categories. If a function may return errors from multiple categories, check the category explicitly:
 
 ```C++
 std::error_code ec = process ();
 
 // Is it a block_store error?
-if (error.category() == rai::blockstore_error_category::category())
+if (error.category() == rai::error_blockstore_category::category())
 {
-    switch (error.value())
+    switch (static_cast<error_blockstore>(error.value()))
     {
         ...
     }
