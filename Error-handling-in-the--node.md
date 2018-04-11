@@ -54,7 +54,7 @@ Put this line at the end of the header file:
 REGISTER_ERROR_ENUM (error_rpc)
 ```
 
-*Note: If you break the convention of using `rai` as the namespace for the error enum, you'll have to implement the category class manually.*
+*Note: If you break the convention of using `rai` as the namespace for the error enum, you'll have to implement the boilerplate manually.*
 
 ### cpp file
 
@@ -142,12 +142,9 @@ if (ec == error_common::bad_account_number)
 std::error_code ec = process ();
 
 // Is it a block_store error?
-if (error.category() == rai::error_blockstore_category::category())
+if (error.category() == rai::error_blockstore_category())
 {
-    switch (static_cast<error_blockstore>(error.value()))
-    {
-        ...
-    }
+    // Check for specific blockstore error codes if needed
 }
 ```
 
