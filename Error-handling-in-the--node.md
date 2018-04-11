@@ -176,10 +176,9 @@ expected<rai::account_info, std::error_code> rai::block_store::account_get (...)
 }
 ```
 
-Let's call account_get and get either an account or an error:
+Let's call `account_get` which returns either an account or an error:
 
 ```C++
-// Get an account
 auto info (store.account_get (transaction, pending_key.account));
 if (info)
 {
