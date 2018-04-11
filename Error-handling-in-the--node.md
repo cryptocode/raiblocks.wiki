@@ -61,7 +61,7 @@ REGISTER_ERROR_ENUM (error_rpc)
 To associate error messages with our error codes, we need to implement `message`:
 
 ```C++
-std::string rai::error_rpc_category::message (int ev) const
+std::string rai::error_rpc_messages::message (int ev) const
 {
     // Typesafe exchaustive switch
     switch (static_cast<rai::error_rpc> (ev))
