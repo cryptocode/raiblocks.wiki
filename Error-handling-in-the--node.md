@@ -79,6 +79,7 @@ std::string rai::error_rpc_messages::message (int ev) const
     }
 }
 ```
+Note that error_rpc_messages is automatically declared for you by REGISTER_ERROR_ENUM - you only need to implement the message function.
 
 # Using std:error_code
 
