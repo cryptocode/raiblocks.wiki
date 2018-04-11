@@ -202,21 +202,6 @@ else
 An example using string and error_code:
 
 ```C++
-expected<std::string, std::error_code> val = do_something ();
-
-if (val)
-{
-    std::cerr << "OK: " << val.value () << std::endl;
-}
-else
-{
-    std::cerr << "ERROR: " << val.error ().message () << std::endl;
-}
-```
-
-An example using string and error_code:
-
-```C++
 // We normally use 'auto' for the expected type, but
 // sometimes it makes sense to write it out explicitly:
 expected<std::string, std::error_code> val = do_something ();
