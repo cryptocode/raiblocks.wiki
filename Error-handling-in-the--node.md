@@ -148,6 +148,8 @@ if (error.category() == rai::error_blockstore_category())
 }
 ```
 
+Note that `error_blockstore_category ()` is generated automatically for you by REGISTER_ERROR_ENUM.
+
 # Using std::expected
 
 Below is an example of using std::expected with std::error_code. 
