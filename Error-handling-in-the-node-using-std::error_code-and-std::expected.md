@@ -43,7 +43,9 @@ namespace rai
 {
     enum class error_rpc
     {
-	unknown,
+        // It's extremely important that the first enum is non-zero 
+        // due to the way std::error_code works in bool contexts
+	generic =  1,
 	control_disabled,
         ...
     };
