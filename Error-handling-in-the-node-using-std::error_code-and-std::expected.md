@@ -61,7 +61,7 @@ You can have multiple error code enums per file, of course.
 
 Using this convenience macro isn't strictly necessary, but it saves you from writing a lot of boiler plate code for each error code enum.
 
-In short, the macro registers the error code enum in the `std` namespace. This is one of few times where it's okay (and required) to do this. It also defines a `make_error_code` overload for our enum, as well as a `std::error_category` declaration.
+In short, the macro registers the error code enum in the `std` namespace. This is one of few times where it's okay (and required) to do this. It also defines a `make_error_code` overload for our enum (for automatic conversion from enum to error_code), as well as a `std::error_category` declaration.
 
 *Note: If you break the convention of using `rai` as the namespace for the error enum, you'll have to implement the boilerplate manually.*
 
@@ -104,16 +104,17 @@ void rai::rpc_handler::account_create ()
             }
             else
             {
-                ec = make_error_code (error_common::wallet_not_found);
+                ec = error_common::wallet_not_found;
             }
         }
         else
         {
-            ec = make_error_code (error_common::bad_wallet_number);
+            ec = error_common::bad_wallet_number;
         }
     }
     else
     {
+        // Just to show that you can call make_error_code explicitly
         ec = make_error_code (error_rpc::control_disabled);
     }
 
@@ -178,7 +179,7 @@ expected<rai::account_info, std::error_code> rai::block_store::account_get (...)
 }
 ```
 
-Note that `unexpected_error (x)` is a short-hand for `make_unexpected (make_error (x))`
+Note that `unexpected_error (x)` is a short-hand for `make_unexpected (make_error_code (x))`
 
 Let's call `account_get` which returns either an account or an error:
 
