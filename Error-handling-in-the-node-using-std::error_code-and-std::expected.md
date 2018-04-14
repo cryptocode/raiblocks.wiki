@@ -75,7 +75,7 @@ std::string rai::error_rpc_messages::message (int ev) const
     // Typesafe exchaustive switch
     switch (static_cast<rai::error_rpc> (ev))
     {
-        case rai::error_rpc::unknown:
+        case rai::error_rpc::generic:
             return "Unknown error";
         case rai::error_rpc::control_disabled:
             return "RPC control is disabled";
