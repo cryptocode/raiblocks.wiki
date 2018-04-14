@@ -43,8 +43,8 @@ namespace rai
 {
     enum class error_rpc
     {
-        // It's extremely important that the first enum is non-zero 
-        // due to the way std::error_code works in bool contexts
+        // Every error enum must have this first entry. You'll get a compile error
+        // if you forget. This makes error codes in bool contexts work properly.
 	generic =  1,
 	control_disabled,
         ...
