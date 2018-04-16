@@ -2,7 +2,7 @@
 
 The internal statistics API (rai::stat) provides a way for the C++ node to record and report detailed counter and sampling information. Statistics are optionally logged to separate stat files. 
 
-The "statistics" RPC command can be used by external processes to query counters and samples. Useful for diagnostics, and monitoring/display in admin consoles.
+The "stats" RPC command can be used by external processes to query counters and samples. Useful for diagnostics, and monitoring/display in admin consoles.
 
 ## API
 
@@ -150,7 +150,7 @@ samples,2018.03.29 01:45:41
 ### Query:
 
 {
-    "action": "statistics",
+    "action": "stats",
     "type": "counters" | "samples"
 }
 
