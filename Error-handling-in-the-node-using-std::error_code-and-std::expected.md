@@ -70,7 +70,7 @@ In short, the macro registers the error code enum in the `std` namespace. This i
 To associate error messages with our error codes, we need to implement `message`:
 
 ```C++
-std::string rai::error_rpc_messages::message (int ev) const
+std::string rai::error_rpc_category::message (int ev) const
 {
     // Typesafe exchaustive switch
     switch (static_cast<rai::error_rpc> (ev))
@@ -82,7 +82,7 @@ std::string rai::error_rpc_messages::message (int ev) const
     }
 }
 ```
-Note that error_rpc_messages is automatically declared for you by REGISTER_ERROR_CODES - you only need to implement the message function.
+Note that error_rpc_category is automatically declared for you by REGISTER_ERROR_CODES - you only need to implement the message function.
 
 # Using std:error_code
 
