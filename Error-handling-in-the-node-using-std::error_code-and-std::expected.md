@@ -7,7 +7,6 @@ C++11 introduced `std::error_code` which has several advantages over bool return
 * They convey the precise reason for a failure.
 * The error codes are type safe enums. Switching over class-enums without a default case doesn't compile without exhaustive matching. For instance, this means that forgetting to associate an error message with an error code leads to a compile error
 * All error codes have a descriptive message. Instead of repeating error messages several places, you define it once. This enforces consistent error reporting and simplifies refactoring.
-* Checking for errors is no longer negated, making code more intuitive to read: `if (ec) {...}`
 
 C++20 will likely standardize `std::expected`, a proposed mechanism for returning Rust- and Haskell style "either" types, i.e. either a value or an error code. The node includes an implementation called `expected-light`, which will be removed once the compilers implements the standard.
 
@@ -82,7 +81,7 @@ std::string rai::error_rpc_category::message (int ev) const
     }
 }
 ```
-Note that error_rpc_category is automatically declared for you by REGISTER_ERROR_CODES - you only need to implement the message function.
+Note that `error_rpc_category` is automatically declared for you by `REGISTER_ERROR_CODES` - you only need to implement the message function.
 
 # Using std:error_code
 
