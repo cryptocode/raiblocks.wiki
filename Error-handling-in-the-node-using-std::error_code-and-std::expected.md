@@ -54,8 +54,11 @@ namespace rai
 The final step in the header is to register the error codes. Put this line at the very end of the header file:
 
 ```C++
-REGISTER_ERROR_CODES (error_rpc)
+REGISTER_ERROR_CODES (rai, error_rpc)
 ```
+
+The first argument is the namespace, the second is the enum name.
+
 You can have multiple error code enums per file, of course.
 
 Using this convenience macro isn't strictly necessary, but it saves you from writing a lot of boiler plate code for each error code enum.
@@ -69,7 +72,7 @@ In short, the macro registers the error code enum in the `std` namespace. This i
 To associate error messages with our error codes, we need to implement `message`:
 
 ```C++
-std::string rai::error_rpc_category::message (int ev) const
+std::string rai::error_rpc_messages::message (int ev) const
 {
     // Typesafe exchaustive switch
     switch (static_cast<rai::error_rpc> (ev))
@@ -81,7 +84,7 @@ std::string rai::error_rpc_category::message (int ev) const
     }
 }
 ```
-Note that `error_rpc_category` is automatically declared for you by `REGISTER_ERROR_CODES` - you only need to implement the message function.
+Note that `error_rpc_messages` is automatically declared for you by `REGISTER_ERROR_CODES` - you only need to implement the message function.
 
 # Using std:error_code
 
