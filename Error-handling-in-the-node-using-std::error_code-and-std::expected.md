@@ -8,7 +8,7 @@ C++11 introduced `std::error_code` which has several advantages over bool return
 * The error codes are type safe enums. Switching over class-enums without a default case doesn't compile without exhaustive matching. For instance, this means that forgetting to associate an error message with an error code leads to a compile error
 * All error codes have a descriptive message. Instead of repeating error messages several places, you define it once. This enforces consistent error reporting and simplifies refactoring.
 
-C++20 will likely standardize `std::expected`, a proposed mechanism for returning Rust- and Haskell style "either" types, i.e. either a value or an error code. The node includes an implementation called `expected-light`, which will be removed once the compilers implements the standard.
+C++20 will likely standardize `std::expected`, a proposed mechanism for returning Rust- and Haskell style "either" types, i.e. either a value or an error code. The node includes an implementation which will be removed once the compilers implements the standard.
 
 * `std::expected` works great with `std::error_code`. Both can be used standalone or in combination.
 * Return values works like `optional`, but with error codes.
