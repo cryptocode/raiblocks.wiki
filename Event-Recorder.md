@@ -33,7 +33,7 @@ To start a new diagnostics run, stop the process, delete the `events.ldb` file a
 
 ## Sample output
 
-Checking a hash after about half an hour with syncing:
+Checking a hash after about half an hour of syncing:
 ```
 #rai_node --events --hash ed61ed73378277a483da720946484ee3954b0535315308a30deefc73b16252b2 --count 5
 
@@ -97,10 +97,11 @@ The number in front of the date is the event ordinal, i.e a global event number.
 
 ## Adding recording events to the node
 
-The API follows the statistics API approach: a single call parameterized by type. Since events carry data, you pick an event type as well, and supply the arguments:
+The API follows the statistics API approach: a single call parameterized by type. Since events carry data, you pick an event type as well and supply the arguments:
 
 ```
-node.recorder.add<nano::events::block_event> (nano::events::type::confirm_ack_in, block->hash (), sender.address ());
+node.recorder.add<nano::events::block_event> (nano::events::type::confirm_ack_in, 
+                                              block->hash (), sender.address ());
 ```
 
 Adding new event types is typically as simple as extending the nano::events::type enum and adding a database entry.
