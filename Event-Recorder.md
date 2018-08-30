@@ -104,10 +104,11 @@ node.recorder.add<nano::events::block_event> (nano::events::type::confirm_ack_in
                                               block->hash (), sender.address ());
 ```
 
-Adding new event types is typically as simple as extending the nano::events::type enum and adding a database entry.
+This call is inlined and the overhead is thus an if-test on the enabled-flag.
 
-For complex events, adding new event types may be required in order to serialize additional data.
+Adding new event types means extending the nano::events::type enum and adding a corresponding db_info entry.
 
+For complex events, adding a new event subclass may be required in order to serialize additional data.
 
 ## Future improvements
 
