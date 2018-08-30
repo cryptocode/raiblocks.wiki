@@ -5,7 +5,10 @@ The event recorder is a diagnostics tools that enables you to follow a block has
 ## Usage
 
 ```
-rai_node --events --hash <block hash> --count <max entries per category> --data_path <optional data path>
+rai_node 
+   --events --hash <block hash> 
+   --count <max entries per category> 
+   --data_path <optional data path>
 ```
 
 ## Config
