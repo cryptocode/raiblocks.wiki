@@ -65,7 +65,8 @@ publish_out
     #21529235, 08/30 13:53:42, endpoint: 188.165.210.68
     162 more...
 ```
-The following
+
+The number in front of the date is the event ordinal, i.e a global event number. The ordinal can be used to determine the event order when two or more events have the same timestamp.
 
 ## Supported event types
 
