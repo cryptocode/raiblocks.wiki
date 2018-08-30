@@ -28,8 +28,9 @@ The optional "recorder" node in `config.json` configures the event recorder. Cur
 
 Events are recorded in `events.ldb` in the same directory as `data.ldb`, which is controlled by --data_path unless you want to use default locations.
 
-When the recorder is active, a lot of data is produced in the event database, and nothing is ever deleted. 
-To start a new diagnostics run, stop the process, delete the `events.ldb` file and start the node again.
+When the recorder is active, a large amount of data is produced in the event database, and nothing is ever deleted. To start a new diagnostics run, stop the process, delete the `events.ldb` file and start the node again.
+
+The events database is not created if recording is turned off.
 
 ## Sample output
 
