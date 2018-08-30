@@ -1,0 +1,110 @@
+# Overview
+
+The event recorder is a diagnostics tools that enables you to follow a block hash throughout the system. Other types of events may be added in the future.
+
+## Usage
+
+```
+rai_node --events --hash <block hash> --count <max entries per category> --data_path <optional data path>
+```
+
+## Config
+
+The optional "recorder" node in `config.json` configures the event recorder. Currently, the only setting is turning on or off the recorder, which is disabled by default.
+
+```
+    "node": {
+        "recorder": {
+                "enabled": "true"
+        },
+    ...
+```
+
+## Storage
+
+Events are recorded in `events.ldb` in the same directory as `data.ldb`, which is controlled by --data_path unless you want to use default locations.
+
+When the recorder is active, a lot of data is produced in the event database, and nothing is ever deleted. 
+To start a new diagnostics run, stop the process, delete the `events.ldb` file and start the node again.
+
+## Sample output
+
+Checking a hash after about half an hour with syncing:
+```
+#rai_node --events --hash ed61ed73378277a483da720946484ee3954b0535315308a30deefc73b16252b2 --count 5
+
+bootstrap_pull_receive
+    #19977325, 08/30 13:47:36, endpoint: 5.9.31.82
+confirm_req_in
+    #11311144, 08/30 13:16:16, endpoint: 46.101.191.207
+confirm_req_out
+    #21602412, 08/30 13:54:02, endpoint: 77.15.180.45
+    #21602408, 08/30 13:54:02, endpoint: 85.145.233.142
+    #21602403, 08/30 13:54:02, endpoint: 18.207.125.92
+    #21602402, 08/30 13:54:02, endpoint: 212.237.6.20
+    356 more...
+confirm_ack_in
+    #21602866, 08/30 13:54:02, endpoint: 18.207.125.92
+    #21602859, 08/30 13:54:02, endpoint: 18.207.125.92
+    #21602699, 08/30 13:54:02, endpoint: 212.237.6.20
+    #21602698, 08/30 13:54:02, endpoint: 212.237.6.20
+    288 more...
+ledger_processed
+    #20921465, 08/30 13:51:09
+    #20137661, 08/30 13:48:12
+    #11428962, 08/30 13:16:37
+block_observer_called
+    #21563490, 08/30 13:53:51
+gap_previous
+    #20137662, 08/30 13:48:12, previous: 03B0C812D4A5FB797C2F6EBBB27C4ED7D3D028A0A30AB9A2AF6B89D87D9D85AC
+    #11428963, 08/30 13:16:37, previous: 03B0C812D4A5FB797C2F6EBBB27C4ED7D3D028A0A30AB9A2AF6B89D87D9D85AC
+publish_out
+    #21529238, 08/30 13:53:42, endpoint: 188.166.149.243
+    #21529237, 08/30 13:53:42, endpoint: 159.203.117.254
+    #21529236, 08/30 13:53:42, endpoint: 81.169.223.39
+    #21529235, 08/30 13:53:42, endpoint: 188.165.210.68
+    162 more...
+```
+The following
+
+## Supported event types
+
+* bad_block_position
+* block_observer_called
+* bootstrap_bulk_push_receive
+* bootstrap_bulk_push_send
+* bootstrap_pull_receive
+* bootstrap_pull_send
+* confirm_ack_in
+* confirm_ack_out
+* confirm_req_in
+* confirm_req_out
+* fork_contender
+* fork_ledger
+* fork_root
+* gap_previous
+* gap_source
+* ledger_processed
+* publish_in
+* publish_out
+* rollback_loser
+* rollback_winner
+
+## Future improvements
+
+Some ideas:
+
+Additional CLI options:
+```
+--display <type> flat list by date instead of grouping, etc
+--find <type> - answering questions like "what are the fork roots?"
+--follow <depth> If the event references other hashes, display events for them	  
+--html Generate navigable html files (esp useful in combination with --follow)
+--csv CSV output for import into other tools
+```
+
+Misc:
+ * Record more events
+ * More compact representation in the event log
+ * Qt UI with navigation
+
