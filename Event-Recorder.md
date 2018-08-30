@@ -101,7 +101,7 @@ node.recorder.add<nano::events::block_event> (nano::events::type::confirm_ack_in
 
 Adding new event types is typically as simple as extending the nano::events::type enum and adding a database entry.
 
-For complex events, adding new even types may be required in order to serialize additional data.
+For complex events, adding new event types may be required in order to serialize additional data.
 
 
 ## Future improvements
