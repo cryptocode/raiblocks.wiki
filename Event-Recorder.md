@@ -96,16 +96,16 @@ The number in front of the date is the event ordinal, i.e a global event number.
 * rollback_loser
 * rollback_winner
 
-## Adding recording events to the node
+## Adding events to the node
 
-The API follows the statistics API approach: a single call parameterized by type. Since events carry data, you pick an event type as well and supply the arguments:
+The API follows the statistics API approach: a single call parameterized by type. Since events carry data, you pick an event type and supply the arguments:
 
 ```
 node.recorder.add<nano::events::block_event> (nano::events::type::confirm_ack_in, 
                                               block->hash (), sender.address ());
 ```
 
-This call is inlined and the overhead is thus an if-test on the enabled-flag.
+This call is inlined and the overhead is thus a cheap if-test when recording is disabled.
 
 Adding new event types means extending the nano::events::type enum and adding a corresponding db_info entry.
 
