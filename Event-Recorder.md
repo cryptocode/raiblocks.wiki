@@ -33,7 +33,7 @@ To start a new diagnostics run, stop the process, delete the `events.ldb` file a
 
 ## Sample output
 
-Checking a hash after about half an hour of syncing:
+Checking a hash with no forks during bootstrap:
 ```
 #rai_node --events --hash ed61ed73378277a483da720946484ee3954b0535315308a30deefc73b16252b2 --count 5
 
