@@ -111,6 +111,18 @@ Adding new event types means extending the nano::events::type enum and adding a 
 
 For complex events, adding a new event subclass may be required in order to serialize additional data.
 
+## Standalone usage
+
+CLI tools and utility classes can use standalone instances of the recorder:
+
+```
+nano::events::recorder_config conf;
+conf.enabled = true;
+
+nano::events::recorder recorder (conf, data_path / "my-events.ldb");
+recorder.add<nano::events::block_event>(nano::events::type::bad_block_position, 0);
+```
+
 ## Future improvements
 
 Some ideas:
