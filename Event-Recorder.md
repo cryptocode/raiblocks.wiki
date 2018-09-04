@@ -14,14 +14,15 @@ rai_node
 
 ## Config
 
-The optional "recorder" node in `config.json` configures the event recorder. Currently, the only setting is turning on or off the recorder, which is disabled by default.
+The optional "recorder" node in `config.json` configures the event recorder.
 
+Sample with default values:
 ```
     "node": {
         "recorder": {
-                "enabled": "true",
-    		"record_transactions": "true",
-                "record_stacktraces": "true"
+                "enabled": "false",
+    		"record_transactions": "false",
+                "record_stacktraces": "false"
         },
     ...
 ```
