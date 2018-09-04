@@ -19,7 +19,9 @@ The optional "recorder" node in `config.json` configures the event recorder. Cur
 ```
     "node": {
         "recorder": {
-                "enabled": "true"
+                "enabled": "true",
+    		"record_transactions": "true",
+                "record_stacktraces": "true"
         },
     ...
 ```
@@ -72,6 +74,29 @@ publish_out
 ```
 
 The number in front of the date is the event ordinal, i.e a global event number. The ordinal can be used to determine the event order when two or more events have the same timestamp.
+
+## Transaction log
+
+In the sample session below, `record_transactions` and `record_stacktraces` were both enabled in config.json
+
+```
+rai_node --events --dump --table transaction --max-time 1000 --count 5 --data_path Debug/TEST |grep --context=1 SLOW
+
+#36729, 09/03 22:14:45.605, txid: 1536005634163, RO, begin, stacktrace id: 1892868486551410
+#52271, 09/03 22:14:57.645, txid: 1536005634163, RO, commit, stacktrace id: 1892868397323569, SLOW
+...
+```
+
+Some elbow grease is currently needed to get the associated stack trace:
+
+```
+rai_node --events --dump --table stacktrace --count 5 --data_path Debug/TEST |grep --context=5 1892868487363354
+
+ 0# rai::transaction::transaction(rai::mdb_env&, bool, MDB_txn*) in Debug/nano_wallet
+ 1# rai::vote_processor::process_loop() in Debug/nano_wallet
+ 2# rai::vote_processor::vote_processor(rai::node&)::$_9::operator()() const in Debug/nano_wallet
+ 3# std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rai::vote_processor::vote_processor(rai::node&)::$_9> >(void*, void*) in Debug/nano_wallet
+```
 
 ## Supported event types
 
