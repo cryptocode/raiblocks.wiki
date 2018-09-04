@@ -99,6 +99,10 @@ rai_node --events --dump --table stacktrace --count 5 --data_path Debug/TEST |gr
  3# std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rai::vote_processor::vote_processor(rai::node&)::$_9> >(void*, void*) in Debug/nano_wallet
 ```
 
+**NOTE**: Building with RAIBLOCKS_ENABLE_STACKTRACE is required to get stacktrace functionality. Only macOS is currently supported directly. Linux/Windows may work with the appropriate linker settings but this is untested.
+
+Transaction logging still works without this flag.
+
 ## Supported event types
 
 * bad_block_position
